@@ -1,0 +1,10 @@
+# Local R sessions and editor files
+.Rhistory
+.RData
+.Rproj.user/
+.Renviron
+.DS_Store
+
+# Raw satellite downloads
+/firms_raw/
+/cmorph_raw/
