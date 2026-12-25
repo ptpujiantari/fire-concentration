@@ -2,18 +2,7 @@
 
 R code and gridded data for the manuscript "How Concentrated Are Fire Seasons in Southeast Asia? A Comparative Analysis of Satellite-Detected Hotspots".
 
-The study counts satellite detections in 11 Southeast Asian countries and compares fire seasons in nine. NOAA-20 VIIRS detections for 2019-2025 are the main dataset, and Suomi NPP VIIRS detections for 2012-2018 are a separate check.
-
-## Figures and results
-
-| Figure | Data |
-|---|---|
-| [1. Calendar loss map](paper_fig1_calendar_loss_map.png) | [Grid cells, 2019–2025](grid100_cells.csv) |
-| [2. Calendar loss by country](paper_fig2_calendar_loss_by_country.png) | [2019–2025](summary_grid_countries.csv) · [2012–2018](summary_grid_countries_2012_2018.csv) |
-| [3. Rainfall and fire timing](paper_fig3_rainfall_link.png) | [2019–2025](summary_grid_countries.csv) · [2012–2018](summary_grid_countries_2012_2018.csv) |
-| [S1. Monthly fire patterns](figS1_monthly_patterns.png) | [Monthly profiles script](18_monthly_profiles.R) |
-
-[Historical calendar results](summary_old_calendar.csv) · [Scripts](#how-to-run) · [Data files](#data-files) · [Sources](#sources)
+The study compares the timing of satellite-detected vegetation fires in 11 countries. NOAA-20 VIIRS detections for 2019-2025 are the main dataset, and Suomi NPP VIIRS detections for 2012-2018 are a separate check.
 
 ## Requirements
 
@@ -50,9 +39,10 @@ PERIOD=early Rscript 07_grid_analysis.R
 | `15_malaysia_group_check.R` | Repeats the group comparison with Malaysia moved, left out or split |
 | `16_review_checks.R` | Extra checks: hotspot weighting, split calendars, rainfall versions, season center, intervals with years resampled |
 | `17_event_check.R` | Stable-season test: calendar loss expected by chance if the season never moved (groups the raw FIRMS hotspots itself and downloads missing files; `BOX_KM=25` for the cautious version; 1,000 sets can take 5 to 20 minutes) |
-| `18_monthly_profiles.R` | Draws Figure S1, monthly fire patterns in four example cells |
+| `18_monthly_profiles.R` | Draws Figure S2, monthly fire patterns in four example cells |
 | `19_july_june_rain.R` | Repeats the rainfall test with July-June years |
 | `20_interval_check.R` | Intervals for calendar loss with years resampled too, with and without choosing the calendars again |
+| `21_study_area_map.R` | Draws Figure S1, the study area map |
 
 Scripts 02 and 03 belonged to an earlier regional version of the analysis and are not used in the paper.
 
@@ -72,6 +62,7 @@ Files ending in `_2012_2018` hold the Suomi NPP period. The others hold 2019-202
 | `loss_intervals*.csv` | Results of script 20 |
 | `summary_old_calendar.csv` | Results of script 08 |
 | `borders.csv` | Country borders for Figure 1 |
+| `study_area_borders.csv` | Country outlines with names for Figure S1 (Natural Earth, public domain) |
 
 The grids use the equal-area projection EPSG:6933. Unless a file says otherwise, counts include presumed vegetation fires (type 0) with nominal or high confidence, day and night.
 
